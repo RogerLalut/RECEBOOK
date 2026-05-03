@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="feed.html" style="text-decoration:none; color:inherit;">RECEBOOK</a></div>
+        <div class="nav-links">
+            <button class="nav-btn btn-outline" style="background:transparent; border: 2px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1.5rem; cursor: pointer;" onclick="window.location.href='feed.html'">Muro Global</button>
+            <button class="nav-btn btn-outline" style="background:transparent; border: 2px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1.5rem; cursor: pointer;" onclick="window.location.href='mensajes.html'">Mensajes</button>
+            <button class="nav-btn submit-btn" style="padding: 0.5rem 1.5rem;" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+    <div class="admin-body">
+        <div class="admin-container" style="margin-top: 2rem;">
+        
+        <div class="user-layout">
+            <!-- Sección Izquierda: Perfil -->
+            <div class="profile-section form-wrapper">
+                <h3>Datos Personales</h3>
+                
+                <div class="profile-pic-container">
+                    <!-- Default SVG si no hay foto -->
+                    <img id="profile-img-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Foto de perfil" class="profile-avatar">
+                    <input type="file" id="profile-pic-input" accept="image/*" class="hidden-input" style="display: none;">
+                    <button type="button" class="submit-btn pic-btn" onclick="document.getElementById('profile-pic-input').click()">Subir Foto Propia</button>
+                    
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <p style="font-size: 0.85rem; color: #636e72; margin-bottom: 0.8rem;">O elige un avatar genérico:</p>
+                        <div style="display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap;">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" onclick="setGenericAvatar(this.src)" style="width: 50px; height: 50px; border-radius: 50%; cursor: pointer; border: 2px solid #dfe6e9; transition: transform 0.2s, border-color 0.2s; background: #fff;" onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='#ff6b6b';" onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#dfe6e9';">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka" onclick="setGenericAvatar(this.src)" style="width: 50px; height: 50px; border-radius: 50%; cursor: pointer; border: 2px solid #dfe6e9; transition: transform 0.2s, border-color 0.2s; background: #fff;" onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='#ff6b6b';" onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#dfe6e9';">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Milo" onclick="setGenericAvatar(this.src)" style="width: 50px; height: 50px; border-radius: 50%; cursor: pointer; border: 2px solid #dfe6e9; transition: transform 0.2s, border-color 0.2s; background: #fff;" onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='#ff6b6b';" onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#dfe6e9';">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Luna" onclick="setGenericAvatar(this.src)" style="width: 50px; height: 50px; border-radius: 50%; cursor: pointer; border: 2px solid #dfe6e9; transition: transform 0.2s, border-color 0.2s; background: #fff;" onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='#ff6b6b';" onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#dfe6e9';">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jack" onclick="setGenericAvatar(this.src)" style="width: 50px; height: 50px; border-radius: 50%; cursor: pointer; border: 2px solid #dfe6e9; transition: transform 0.2s, border-color 0.2s; background: #fff;" onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='#ff6b6b';" onmouseout="this.style.transform='scale(1)'; this.style.borderColor='#dfe6e9';">
+                        </div>
+                    </div>
+                </div>
+
+                <form id="profile-form" class="auth-form" style="display: flex; flex-direction: column;">
+                    <div class="input-group">
+                        <label>Usuario (No modificable)</label>
+                        <input type="text" id="p-username" disabled>
+                    </div>
+                    <div class="input-group">
+                        <label>Nombres</label>
+                        <input type="text" id="p-nombres" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Apellidos</label>
+                        <input type="text" id="p-apellidos" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="p-email" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" style="margin-top: 1rem;">Actualizar Datos</button>
+                </form>
+            </div>
+
+            <div class="blog-section form-wrapper">
+                <h3>Mis Recetas</h3>
+                
+                <form id="blog-form" class="auth-form" style="display: flex; flex-direction: column;">
+                    <div class="input-group">
+                        <label>Título de la Receta</label>
+                        <input type="text" id="recipe-title" placeholder="Ej: Pastel de Papas" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Ingredientes y Pasos</label>
+                        <textarea id="blog-input" rows="4" placeholder="Escribe los ingredientes y pasos de tu receta..." required class="blog-textarea"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Foto de la Receta</label>
+                        <input type="file" id="recipe-image" accept="image/*">
+                    </div>
+                    <button type="submit" class="submit-btn" style="margin-top: 0.5rem;">Publicar Receta</button>
+                </form>
+
+                <div id="blog-feed" class="blog-feed">
+                    <!-- Las publicaciones aparecerán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <h2 class="logo-text" style="color: white;">RECEBOOK</h2>
+            <div class="footer-links">
+                <a href="#">Sobre Nosotros</a>
+                <a href="#">Contacto</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Términos</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 RECEBOOK - Todos los derechos reservados
+            </div>
+        </div>
+    </footer>
+
+    <script src="user.js"></script>
+</body>
+</html>

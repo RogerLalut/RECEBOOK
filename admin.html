@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="feed.html" style="text-decoration:none; color:inherit;">RECEBOOK Admin</a></div>
+        <div class="nav-links">
+            <button class="nav-btn submit-btn" style="padding: 0.5rem 1.5rem;" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+    <div class="admin-body">
+        <div class="admin-container" style="margin-top: 2rem;">
+        
+        <div class="admin-controls">
+            <button class="submit-btn" onclick="openCreateModal()">+ Crear Nuevo Usuario</button>
+            <button class="submit-btn" onclick="logout()">Cerrar Sesión</button>
+        </div>
+
+        <div class="table-container">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Nombres</th>
+                        <th>Apellidos</th>
+                        <th>RUT</th>
+                        <th>Correo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody">
+                    <!-- Users will be loaded here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal for Create/Edit -->
+    <div id="user-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title" style="margin-bottom: 1.5rem;">Crear Usuario</h3>
+            <form id="modal-form" class="auth-form" style="display: flex; flex-direction: column;">
+                <input type="hidden" id="edit-index" value="-1">
+                
+                <div class="input-group">
+                    <label>Usuario</label>
+                    <input type="text" id="m-username" required>
+                </div>
+                <div class="input-group">
+                    <label>Nombres</label>
+                    <input type="text" id="m-nombres" required>
+                </div>
+                <div class="input-group">
+                    <label>Apellidos</label>
+                    <input type="text" id="m-apellidos" required>
+                </div>
+                <div class="input-group">
+                    <label>RUT</label>
+                    <input type="text" id="m-rut" required>
+                </div>
+                <div class="input-group">
+                    <label>Correo</label>
+                    <input type="email" id="m-email" required>
+                </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="text" id="m-password" required>
+                </div>
+                
+                <div class="form-actions" style="margin-top: 1rem;">
+                    <button type="button" class="clear-btn" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="submit-btn">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <h2 class="logo-text" style="color: white;">RECEBOOK</h2>
+            <div class="footer-links">
+                <a href="#">Sobre Nosotros</a>
+                <a href="#">Contacto</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Términos</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 RECEBOOK - Todos los derechos reservados
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>

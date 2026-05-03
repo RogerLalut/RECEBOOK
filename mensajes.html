@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes - RECEBOOK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="feed.html" style="text-decoration:none; color:inherit;">RECEBOOK</a></div>
+        <div class="nav-links">
+            <button class="nav-btn btn-outline" style="background:transparent; border: 2px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1.5rem; cursor: pointer;" onclick="window.location.href='feed.html'">Muro Global</button>
+            <button class="nav-btn btn-outline" style="background:transparent; border: 2px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1.5rem; cursor: pointer;" onclick="window.location.href='user.html'">Mi Perfil</button>
+            <button class="nav-btn submit-btn" style="padding: 0.5rem 1.5rem;" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+    <div class="admin-body">
+        <div class="admin-container" style="margin-top: 2rem;">
+            <div class="chat-layout">
+                <!-- Sidebar: Lista de Seguidos -->
+                <div class="chat-sidebar form-wrapper">
+                    <h3 style="color: #2d3436; margin-bottom: 1rem;">Siguiendo</h3>
+                    <div id="following-list" class="following-list">
+                        <!-- Lista de seguidos se renderiza aquí -->
+                    </div>
+                </div>
+
+                <!-- Chat Window -->
+                <div class="chat-main form-wrapper" id="chat-main">
+                    <div id="no-chat-selected" style="text-align:center; padding: 3rem; color: #b2bec3;">
+                        <h3>Selecciona un usuario de tu lista de seguidos para iniciar a conversar</h3>
+                    </div>
+                    
+                    <div id="active-chat" class="hidden" style="display: flex; flex-direction: column; height: 100%;">
+                        <div class="chat-header" id="chat-header">
+                            <h4 id="chat-user-name">Usuario</h4>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Mensajes aquí -->
+                        </div>
+                        <form id="chat-form" class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Escribe un mensaje..." required autocomplete="off">
+                            <button type="submit" class="submit-btn" style="flex:none; padding: 0.8rem 1.5rem;">Enviar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <h2 class="logo-text" style="color: white;">RECEBOOK</h2>
+            <div class="footer-links">
+                <a href="#">Sobre Nosotros</a>
+                <a href="#">Contacto</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Términos</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 RECEBOOK - Todos los derechos reservados
+            </div>
+        </div>
+    </footer>
+
+    <script src="mensajes.js"></script>
+</body>
+</html>

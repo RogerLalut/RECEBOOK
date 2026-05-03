@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muro Global - RECEBOOK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="feed.html" style="text-decoration:none; color:inherit;">RECEBOOK</a></div>
+        <div class="nav-links">
+            <button class="nav-btn btn-outline" style="background:transparent; border: 2px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1.5rem; cursor: pointer;" onclick="window.location.href='user.html'">Mi Perfil</button>
+            <button class="nav-btn btn-outline" style="background:transparent; border: 2px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1.5rem; cursor: pointer;" onclick="window.location.href='mensajes.html'">Mensajes</button>
+            <button class="nav-btn submit-btn" style="padding: 0.5rem 1.5rem;" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </nav>
+    <div class="admin-body">
+        <div class="admin-container" style="margin-top: 2rem;">
+
+        <div class="feed-layout">
+            <!-- Feed Global -->
+            <div class="blog-section form-wrapper">
+                <h3>Últimas Recetas</h3>
+                <div id="global-feed" class="blog-feed" style="margin-top: 1.5rem;">
+                    <!-- Las publicaciones aparecerán aquí -->
+                </div>
+            </div>
+
+            <!-- Noticias Relevantes -->
+            <div class="profile-section form-wrapper">
+                <h3>Noticias Relevantes</h3>
+                <div class="news-list" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="feature-card" style="padding: 1.5rem; text-align: left;">
+                        <h4 style="color: #ff6b6b; margin-bottom: 0.5rem;">⭐ Tendencia</h4>
+                        <p style="font-size: 0.9rem; margin: 0;">El pastel de papas es la receta más buscada de la semana. ¡Anímate a cocinarlo!</p>
+                    </div>
+                    <div class="feature-card" style="padding: 1.5rem; text-align: left;">
+                        <h4 style="color: #ff6b6b; margin-bottom: 0.5rem;">👨‍🍳 Nuevo Concurso</h4>
+                        <p style="font-size: 0.9rem; margin: 0;">Sube tu mejor postre y participa para ganar un set de cuchillos profesionales este fin de mes.</p>
+                    </div>
+                    <div class="feature-card" style="padding: 1.5rem; text-align: left;">
+                        <h4 style="color: #ff6b6b; margin-bottom: 0.5rem;">🥑 Tip del Día</h4>
+                        <p style="font-size: 0.9rem; margin: 0;">Para evitar que la palta se oxide, déjale el cuesco y rocía unas gotas de limón.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+    <footer class="main-footer">
+        <div class="footer-content">
+            <h2 class="logo-text" style="color: white;">RECEBOOK</h2>
+            <div class="footer-links">
+                <a href="#">Sobre Nosotros</a>
+                <a href="#">Contacto</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Términos</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 RECEBOOK - Todos los derechos reservados
+            </div>
+        </div>
+    </footer>
+
+    <script src="feed.js"></script>
+</body>
+</html>
