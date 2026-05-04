@@ -211,6 +211,10 @@ window.editPost = function(authorUsername, postId) {
                         <label>Contenido</label>
                         <textarea id="edit-content-${postId}" rows="4" style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid #dfe6e9; margin-bottom: 1rem; resize: vertical; outline: none;"></textarea>
                     </div>
+                    <div class="input-group">
+                        <label>Cambiar Foto (Opcional)</label>
+                        <input type="file" id="edit-image-${postId}" accept="image/*" style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid #dfe6e9; margin-bottom: 1rem; outline: none;">
+                    </div>
                     <div style="display: flex; gap: 1rem; margin-top: 1rem;">
                         <button onclick="saveEdit('${authorUsername}', '${postId}')" class="submit-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Guardar</button>
                         <button onclick="renderBlog()" class="clear-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Cancelar</button>
@@ -227,6 +231,7 @@ window.saveEdit = function(authorUsername, postId) {
     if (authorUsername !== currentUser.username) return;
     const titleInput = document.getElementById(`edit-title-${postId}`);
     const contentInput = document.getElementById(`edit-content-${postId}`);
+    const imageInput = document.getElementById(`edit-image-${postId}`);
     
     if (!titleInput || !contentInput) return;
     
@@ -240,11 +245,26 @@ window.saveEdit = function(authorUsername, postId) {
     
     const postIndex = currentUser.blogPosts.findIndex(p => p.id === postId);
     if (postIndex !== -1) {
-        currentUser.blogPosts[postIndex].title = newTitle;
-        currentUser.blogPosts[postIndex].content = newContent;
-        users[currentUserIndex] = currentUser;
-        localStorage.setItem('users', JSON.stringify(users));
-        renderBlog();
+        const savePost = (imageBase64) => {
+            currentUser.blogPosts[postIndex].title = newTitle;
+            currentUser.blogPosts[postIndex].content = newContent;
+            if (imageBase64 !== undefined) {
+                currentUser.blogPosts[postIndex].image = imageBase64;
+            }
+            users[currentUserIndex] = currentUser;
+            localStorage.setItem('users', JSON.stringify(users));
+            renderBlog();
+        };
+
+        if (imageInput && imageInput.files && imageInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                savePost(e.target.result);
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            savePost(undefined);
+        }
     }
 };
 
