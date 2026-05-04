@@ -115,17 +115,24 @@ function renderBlog() {
     [...posts].reverse().forEach(post => {
         const div = document.createElement('div');
         div.className = 'blog-post';
+        div.id = `post-${post.id}`;
         
         let imgHtml = '';
         if (post.image) {
             imgHtml = `<img src="${post.image}" alt="Foto receta" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 16px; margin: 1.5rem 0; box-shadow: 0 8px 20px rgba(0,0,0,0.08);">`;
         }
         
+        let actionsHtml = `
+            <button onclick="editPost('${currentUser.username}', '${post.id}')" style="background:#feca57; color:#2d3436; border:none; padding:0.3rem 0.8rem; border-radius:50px; font-size:0.8rem; cursor:pointer; font-weight:600; margin-left: 0.5rem;">Editar</button>
+            <button onclick="deletePost('${currentUser.username}', '${post.id}')" style="background:#ff6b6b; color:white; border:none; padding:0.3rem 0.8rem; border-radius:50px; font-size:0.8rem; cursor:pointer; font-weight:600; margin-left: 0.5rem;">Eliminar</button>
+        `;
+
         div.innerHTML = `
             <div class="post-header" style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
                 <div style="flex:1;">
                     <span class="post-date" style="font-size:0.8rem; color: #b2bec3;">${post.date}</span>
                 </div>
+                <div>${actionsHtml}</div>
             </div>
             <h4 style="font-size:1.8rem; font-weight:800; color:#2d3436; margin-bottom:1rem; line-height: 1.2;">${post.title || 'Receta sin título'}</h4>
             <p class="post-content" style="color: #636e72; font-size: 1.05rem; line-height: 1.8;">${post.content}</p>
@@ -184,3 +191,72 @@ blogForm.addEventListener('submit', (e) => {
 // Iniciar Vista
 loadProfile();
 renderBlog();
+
+window.editPost = function(authorUsername, postId) {
+    if (authorUsername !== currentUser.username) return;
+    const postIndex = currentUser.blogPosts.findIndex(p => p.id === postId);
+    if (postIndex !== -1) {
+        const post = currentUser.blogPosts[postIndex];
+        
+        const postDiv = document.getElementById(`post-${postId}`);
+        if (postDiv) {
+            postDiv.innerHTML = `
+                <div style="background: white; padding: 1.5rem; border-radius: 16px; border: 2px dashed #ff6b6b;">
+                    <h4 style="margin-bottom: 1rem; color: #2d3436;">Editar Publicación</h4>
+                    <div class="input-group">
+                        <label>Título</label>
+                        <input type="text" id="edit-title-${postId}" style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid #dfe6e9; margin-bottom: 1rem; outline: none;">
+                    </div>
+                    <div class="input-group">
+                        <label>Contenido</label>
+                        <textarea id="edit-content-${postId}" rows="4" style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid #dfe6e9; margin-bottom: 1rem; resize: vertical; outline: none;"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button onclick="saveEdit('${authorUsername}', '${postId}')" class="submit-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Guardar</button>
+                        <button onclick="renderBlog()" class="clear-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Cancelar</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById(`edit-title-${postId}`).value = post.title || '';
+            document.getElementById(`edit-content-${postId}`).value = post.content || '';
+        }
+    }
+};
+
+window.saveEdit = function(authorUsername, postId) {
+    if (authorUsername !== currentUser.username) return;
+    const titleInput = document.getElementById(`edit-title-${postId}`);
+    const contentInput = document.getElementById(`edit-content-${postId}`);
+    
+    if (!titleInput || !contentInput) return;
+    
+    const newTitle = titleInput.value.trim();
+    const newContent = contentInput.value.trim();
+    
+    if (!newTitle || !newContent) {
+        alert("El título y el contenido no pueden estar vacíos.");
+        return;
+    }
+    
+    const postIndex = currentUser.blogPosts.findIndex(p => p.id === postId);
+    if (postIndex !== -1) {
+        currentUser.blogPosts[postIndex].title = newTitle;
+        currentUser.blogPosts[postIndex].content = newContent;
+        users[currentUserIndex] = currentUser;
+        localStorage.setItem('users', JSON.stringify(users));
+        renderBlog();
+    }
+};
+
+window.deletePost = function(authorUsername, postId) {
+    if (authorUsername !== currentUser.username) return;
+    if (confirm("¿Estás seguro de eliminar esta publicación?")) {
+        const postIndex = currentUser.blogPosts.findIndex(p => p.id === postId);
+        if (postIndex !== -1) {
+            currentUser.blogPosts.splice(postIndex, 1);
+            users[currentUserIndex] = currentUser;
+            localStorage.setItem('users', JSON.stringify(users));
+            renderBlog();
+        }
+    }
+};

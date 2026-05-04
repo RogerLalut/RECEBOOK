@@ -192,6 +192,10 @@ body {
     max-width: 500px;
 }
 
+.feed-layout .form-wrapper, .user-layout .form-wrapper {
+    max-width: 100%;
+}
+
 .tabs {
     display: flex;
     margin-bottom: 2rem;

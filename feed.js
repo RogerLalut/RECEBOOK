@@ -1,7 +1,19 @@
 // Proteger la ruta
 const sessionUsername = localStorage.getItem('session');
-if (!sessionUsername || sessionUsername === 'ADMIN') {
+if (!sessionUsername) {
     window.location.href = 'login.html';
+}
+
+if (sessionUsername === 'ADMIN') {
+    document.addEventListener('DOMContentLoaded', () => {
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks) {
+            navLinks.innerHTML = `
+                <button class="nav-btn btn-outline" style="background:transparent; border: 2px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1.5rem; cursor: pointer;" onclick="window.location.href='admin.html'">Panel Admin</button>
+                <button class="nav-btn submit-btn" style="padding: 0.5rem 1.5rem;" onclick="logout()">Cerrar Sesión</button>
+            `;
+        }
+    });
 }
 
 function logout() {
@@ -69,6 +81,7 @@ function renderGlobalFeed() {
     allPosts.forEach(post => {
         const div = document.createElement('div');
         div.className = 'blog-post';
+        div.id = `post-${post.id}`;
         
         // Calcular promedio de puntuación
         let averageRating = 0;
@@ -93,11 +106,12 @@ function renderGlobalFeed() {
         }
         
         const currentUserObj = users.find(u => u.username === sessionUsername) || {};
-        const isFollowing = (currentUserObj.following || []).includes(post.author);
+        const isAdmin = sessionUsername === 'ADMIN';
         const isSelf = post.author === sessionUsername;
+        const isFollowing = (currentUserObj.following || []).includes(post.author);
         
         let followBtnHtml = '';
-        if (!isSelf) {
+        if (!isSelf && !isAdmin) {
             if (isFollowing) {
                 followBtnHtml = `<button onclick="toggleFollow('${post.author}')" style="background:#f1f2f6; color:#636e72; border:none; padding:0.3rem 0.8rem; border-radius:50px; font-size:0.8rem; cursor:pointer; font-weight:600;">Siguiendo</button>`;
             } else {
@@ -105,11 +119,19 @@ function renderGlobalFeed() {
             }
         }
 
+        let actionsHtml = '';
+        if (isSelf || isAdmin) {
+            actionsHtml = `
+                <button onclick="editPost('${post.author}', '${post.id}')" style="background:#feca57; color:#2d3436; border:none; padding:0.3rem 0.8rem; border-radius:50px; font-size:0.8rem; cursor:pointer; font-weight:600; margin-left: 0.5rem;">Editar</button>
+                <button onclick="deletePost('${post.author}', '${post.id}')" style="background:#ff6b6b; color:white; border:none; padding:0.3rem 0.8rem; border-radius:50px; font-size:0.8rem; cursor:pointer; font-weight:600; margin-left: 0.5rem;">Eliminar</button>
+            `;
+        }
+
         div.innerHTML = `
             <div class="post-header" style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
                 <img src="${post.authorPic || 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23ccc\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>'}" style="width:45px; height:45px; border-radius:50%; object-fit:cover; border:2px solid #ff6b6b; box-shadow: 0 4px 10px rgba(255,107,107,0.2);">
                 <div style="flex:1;">
-                    <span style="font-weight:800; color:#2d3436; display:flex; align-items:center; gap:0.5rem; font-size:1.1rem;">${post.authorName} ${followBtnHtml}</span>
+                    <span style="font-weight:800; color:#2d3436; display:flex; align-items:center; gap:0.5rem; font-size:1.1rem;">${post.authorName} ${followBtnHtml} ${actionsHtml}</span>
                     <span class="post-date" style="font-size:0.8rem; color: #b2bec3;">@${post.author} • ${post.date}</span>
                 </div>
                 <div style="text-align:right; background: #fff0ea; padding: 0.5rem 1rem; border-radius: 50px;">
@@ -221,3 +243,76 @@ function toggleFollow(authorUsername) {
         renderGlobalFeed(); // Refrescar feed para actualizar botones
     }
 }
+
+window.editPost = function(authorUsername, postId) {
+    const authorIndex = users.findIndex(u => u.username === authorUsername);
+    if (authorIndex !== -1) {
+        const postIndex = users[authorIndex].blogPosts.findIndex(p => p.id === postId);
+        if (postIndex !== -1) {
+            const post = users[authorIndex].blogPosts[postIndex];
+            
+            const postDiv = document.getElementById(`post-${postId}`);
+            if (postDiv) {
+                postDiv.innerHTML = `
+                    <div style="background: white; padding: 1.5rem; border-radius: 16px; border: 2px dashed #ff6b6b;">
+                        <h4 style="margin-bottom: 1rem; color: #2d3436;">Editar Publicación</h4>
+                        <div class="input-group">
+                            <label>Título</label>
+                            <input type="text" id="edit-title-${postId}" style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid #dfe6e9; margin-bottom: 1rem; outline: none;">
+                        </div>
+                        <div class="input-group">
+                            <label>Contenido</label>
+                            <textarea id="edit-content-${postId}" rows="4" style="width: 100%; padding: 0.8rem; border-radius: 12px; border: 2px solid #dfe6e9; margin-bottom: 1rem; resize: vertical; outline: none;"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button onclick="saveEdit('${authorUsername}', '${postId}')" class="submit-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Guardar</button>
+                            <button onclick="renderGlobalFeed()" class="clear-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Cancelar</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById(`edit-title-${postId}`).value = post.title || '';
+                document.getElementById(`edit-content-${postId}`).value = post.content || '';
+            }
+        }
+    }
+};
+
+window.saveEdit = function(authorUsername, postId) {
+    const titleInput = document.getElementById(`edit-title-${postId}`);
+    const contentInput = document.getElementById(`edit-content-${postId}`);
+    
+    if (!titleInput || !contentInput) return;
+    
+    const newTitle = titleInput.value.trim();
+    const newContent = contentInput.value.trim();
+    
+    if (!newTitle || !newContent) {
+        alert("El título y el contenido no pueden estar vacíos.");
+        return;
+    }
+    
+    const authorIndex = users.findIndex(u => u.username === authorUsername);
+    if (authorIndex !== -1) {
+        const postIndex = users[authorIndex].blogPosts.findIndex(p => p.id === postId);
+        if (postIndex !== -1) {
+            users[authorIndex].blogPosts[postIndex].title = newTitle;
+            users[authorIndex].blogPosts[postIndex].content = newContent;
+            localStorage.setItem('users', JSON.stringify(users));
+            renderGlobalFeed();
+        }
+    }
+};
+
+window.deletePost = function(authorUsername, postId) {
+    if (confirm("¿Estás seguro de eliminar esta publicación?")) {
+        const authorIndex = users.findIndex(u => u.username === authorUsername);
+        if (authorIndex !== -1) {
+            const postIndex = users[authorIndex].blogPosts.findIndex(p => p.id === postId);
+            if (postIndex !== -1) {
+                users[authorIndex].blogPosts.splice(postIndex, 1);
+                localStorage.setItem('users', JSON.stringify(users));
+                renderGlobalFeed();
+            }
+        }
+    }
+};

@@ -173,3 +173,9 @@ if (togglePasswordBtn && passwordInput) {
         togglePasswordBtn.textContent = type === 'password' ? '👁️' : '🙈';
     });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.location.hash === '#login') {
+        switchTab('login');
+    }
+});
